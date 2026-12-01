@@ -1,8 +1,8 @@
 const con = require("../config/db")
 
-const cadastrar = async ({ nome, categoria, descricao, marca, preco, quantidade, img_url, data_lancamento, condicao, destaque, data_cadastro }) => {
+const adicionar = async ({ nome, categoria, descricao, marca, preco, quantidade, img_url, data_lancamento, condicao, destaque, data_cadastro }) => {
     const [resultado] = await con.query(
-        "INSERT INTO produtos VALUES (DEFAULT, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO produtos VALUES (DEFAULT, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         [nome, categoria, descricao, marca, preco, quantidade, img_url, data_lancamento, condicao, destaque, data_cadastro]
     )
     return {
@@ -28,9 +28,12 @@ const listar = async () => {
 }
 
 const buscar = async (nome) => {
-    const [resultado] = await con.query("SELECT id, nome, categoria, descricao, marca, preco, quantidade, img_url, data_lancamento, condicao, destaque, data_cadastro FROM produtos WHERE nome like ?", [`%${nome}%`])
+    const [resultado] = await con.query(
+        "SELECT id, nome, categoria, descricao, marca, preco, quantidade, img_url, data_lancamento, condicao, destaque, data_cadastro FROM produtos WHERE nome LIKE CONCAT('%', ?, '%')",
+        [nome]
+    );
 
-    return resultado
+    return resultado;
 }
 
 const excluir = async (id) => {
@@ -39,16 +42,16 @@ const excluir = async (id) => {
     return resultado
 }
 
-const atualizar = async (dados, id) => {
+const editar = async (dados, id) => {
     const [resultado] = await con.query("UPDATE produtos SET ? WHERE id = ?", [dados, id])
     
     return resultado
 }
 
 module.exports = {
-    cadastrar,
+    adicionar,
     listar,
     buscar,
     excluir,
-    atualizar
+    editar
 }

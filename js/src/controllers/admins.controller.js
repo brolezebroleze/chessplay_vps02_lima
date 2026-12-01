@@ -1,7 +1,7 @@
 const adminsmodel = require("../models/admins.model")
 
-const cadastrar = async (req, res) => {
-    const resposta = await adminsmodel.cadastrar(req.body)
+const adicionar = async (req, res) => {
+    const resposta = await adminsmodel.adicionar(req.body)
     res.status(201).json(resposta).end()
 }
 
@@ -11,8 +11,9 @@ const listar = async (req, res) => {
 }
 
 const buscar = async (req, res) => {
-    const resposta = await adminsmodel.buscar(req.params.id)
-    res.status(200).json(resposta).end()
+    const { nome } = req.params;
+    const resultado = await adminsmodel.buscar(nome); 
+    return res.json(resultado);
 }
 
 const excluir = async (req, res) => {
@@ -20,15 +21,15 @@ const excluir = async (req, res) => {
     res.status(200).json(resposta).end()
 }
 
-const atualizar = async (req, res) => {
-    const resposta = await adminsmodel.atualizar(req.body, req.params.id)
+const editar = async (req, res) => {
+    const resposta = await adminsmodel.editar(req.body, req.params.id)
     res.status(200).json(resposta).end()
 }
 
 module.exports = {
-    cadastrar,
+    adicionar,
     listar,
     buscar,
     excluir,
-    atualizar
+    editar
 }
