@@ -24,7 +24,7 @@ const buscar = async (req, res) => {
     const resultado = await adminsmodel.buscar(nome); 
     return res.json(resultado);
     } catch (error) {
-        res.status(500).json({ error: error.message }).end()
+        res.status(500).json({ error: "Esse admin não existe, ou as informações estão incorretas" }).end()
     }
 }
 
@@ -33,7 +33,7 @@ const excluir = async (req, res) => {
         const resposta = await adminsmodel.excluir(req.params.id)
         res.status(200).json(resposta).end()
     } catch (error) {
-        res.status(500).json({ error: error.message }).end()
+        res.status(500).json({ error: "Erro ao excluir admin, verifique se o ID está correto ou se ele realmente existe" }).end()
     }
 }
 
@@ -42,7 +42,7 @@ const editar = async (req, res) => {
         const resposta = await adminsmodel.editar(req.body, req.params.id)
         res.status(200).json(resposta).end()
     } catch (error) {
-        res.status(500).json({ error: error.message }).end()
+        res.status(500).json({ error: "Erro ao editar admin, verifique se o ID está correto, se as informações são válidas ou se ele realmente existe" }).end()
     }
 }
 

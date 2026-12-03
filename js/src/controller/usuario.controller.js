@@ -6,7 +6,7 @@ const adicionar = async (req, res) => {
     res.status(201).json(resposta).end()
     } catch (error) {
         console.error("Erro ao adicionar usuário:", error)
-        res.status(500).json({ error: "Erro ao adicionar usuário" }).end()
+        res.status(500).json({ error: "Confira se nenhuma informação está duplicada, incorreta, inválida ou a sintese errada" }).end()
     }
 }
 
@@ -16,7 +16,7 @@ const listar = async (req, res) => {
         res.status(200).json(resposta).end()
     } catch (error) {
         console.error("Erro ao listar os usuários:", error)
-        res.status(500).json({ error: "Erro ao listar os usuários" }).end()
+        res.status(500).json({ error: "Erro ao conectar com o banco de dados" }).end()
     }
 }
 
@@ -27,7 +27,7 @@ const buscar = async (req, res) => {
         res.status(200).json(resultado).end();
     } catch (error) {
         console.error("Erro ao buscar pelo usuário:", error)
-        res.status(500).json({ error: "Erro ao buscar pelo usuário" }).end()
+        res.status(500).json({ error: "Erro ao buscar pelo usuário, verifique se o nome está correto ou se o usuário realmente existe" }).end()
     }
 }
 
@@ -37,7 +37,7 @@ const excluir = async (req, res) => {
         res.status(200).json(resposta).end()
     } catch (error) {
         console.error("Erro ao excluir o usuário:", error)
-        res.status(500).json({ error: "Erro ao excluir o usuário" }).end()
+        res.status(500).json({ error: "Erro ao excluir o usuário, verifique se o ID está correto ou se o usuário realmente existe" }).end()
     }
 }
 
@@ -47,7 +47,7 @@ const editar = async (req, res) => {
         res.status(200).json(resposta).end()
     } catch (error) {
         console.error("Erro ao editar as informações do usuário:", error)
-        res.status(500).json({ error: "Erro ao editar as informações do usuário" }).end()
+        res.status(500).json({ error: "Erro ao editar as informações do usuário, verifique se o ID está correto, se as informações são válidas ou se o usuário realmente existe" }).end()
     }
 }
 
