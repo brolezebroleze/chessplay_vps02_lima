@@ -6,7 +6,7 @@ const adicionar = async (req, res) => {
         res.status(201).json(resposta).end()
     } catch (error) {
         console.error("Erro ao adicionar produto:", error)
-        res.status(500).json({ error: "Confira se nenhuma informação está duplicada, incorreta, inválida ou a sintese errada" }).end()
+        res.status(400).json({ error: "Confira se nenhuma informação está duplicada, incorreta, inválida ou a sintese errada" }).end()
     }
 }
 
@@ -27,7 +27,7 @@ const buscar = async (req, res) => {
     return res.json(resultado);
     } catch (error) {
         console.error("Erro ao buscar pelo produto:", error)
-        res.status(500).json({ error: "Erro ao buscar pelo produto, verifique se o nome está correto ou se o produto realmente existe" }).end()
+        res.status(404).json({ error: "Erro ao buscar pelo produto, verifique se o nome está correto ou se o produto realmente existe" }).end()
     }
     
 }

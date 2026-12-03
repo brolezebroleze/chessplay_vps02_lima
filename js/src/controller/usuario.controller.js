@@ -6,7 +6,7 @@ const adicionar = async (req, res) => {
     res.status(201).json(resposta).end()
     } catch (error) {
         console.error("Erro ao adicionar usuário:", error)
-        res.status(500).json({ error: "Confira se nenhuma informação está duplicada, incorreta, inválida ou a sintese errada" }).end()
+        res.status(405).json({ error: "Confira se nenhuma informação está duplicada, incorreta, inválida ou a sintese errada" }).end()
     }
 }
 
@@ -27,7 +27,7 @@ const buscar = async (req, res) => {
         res.status(200).json(resultado).end();
     } catch (error) {
         console.error("Erro ao buscar pelo usuário:", error)
-        res.status(500).json({ error: "Erro ao buscar pelo usuário, verifique se o nome está correto ou se o usuário realmente existe" }).end()
+        res.status(404).json({ error: "Erro ao buscar pelo usuário, verifique se o nome está correto ou se o usuário realmente existe" }).end()
     }
 }
 
@@ -37,7 +37,7 @@ const excluir = async (req, res) => {
         res.status(200).json(resposta).end()
     } catch (error) {
         console.error("Erro ao excluir o usuário:", error)
-        res.status(500).json({ error: "Erro ao excluir o usuário, verifique se o ID está correto ou se o usuário realmente existe" }).end()
+        res.status(405).json({ error: "Erro ao excluir o usuário, verifique se o ID está correto ou se o usuário realmente existe" }).end()
     }
 }
 
@@ -47,7 +47,7 @@ const editar = async (req, res) => {
         res.status(200).json(resposta).end()
     } catch (error) {
         console.error("Erro ao editar as informações do usuário:", error)
-        res.status(500).json({ error: "Erro ao editar as informações do usuário, verifique se o ID está correto, se as informações são válidas ou se o usuário realmente existe" }).end()
+        res.status(405).json({ error: "Erro ao editar as informações do usuário, verifique se o ID está correto, se as informações são válidas ou se o usuário realmente existe" }).end()
     }
 }
 

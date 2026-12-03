@@ -5,7 +5,7 @@ const adicionar = async (req, res) => {
         const resposta = await adminsmodel.adicionar(req.body)
         res.status(201).json(resposta).end()
     } catch (error) {
-        res.status(500).json({ error: "Confira se nenhuma informação está duplicada, incorreta, inválida ou a sintese errada" }).end()
+        res.status(400).json({ error: "Confira se nenhuma informação está duplicada, incorreta, inválida ou a sintese errada" }).end()
     }
 }
 
@@ -24,7 +24,7 @@ const buscar = async (req, res) => {
     const resultado = await adminsmodel.buscar(nome); 
     return res.json(resultado);
     } catch (error) {
-        res.status(500).json({ error: "Esse admin não existe, ou as informações estão incorretas" }).end()
+        res.status(404).json({ error: "Esse admin não existe, ou as informações estão incorretas" }).end()
     }
 }
 
