@@ -11,6 +11,6 @@ routes.get("/buscar/:nome", buscar)
 
 routes.delete("/excluir/:id", excluir)
 
-routes.patch("/editar/:id", editar)
+routes.put("/editar/:id", editar)
 
 module.exports = routes
