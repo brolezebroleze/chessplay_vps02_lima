@@ -61,7 +61,20 @@ const excluir = async (id) => {
 const editar = async (dados, id) => {
     try {
         const [resultado] = await con.query("UPDATE produtos SET ? WHERE id = ?", [dados, id])
-        return resultado
+
+        return {
+            id: id,
+            nome: dados.nome,
+            categoria: dados.categoria,
+            descricao: dados.descricao,
+            marca: dados.marca,
+            preco: dados.preco,
+            quantidade: dados.quantidade,
+            img_url: dados.img_url,
+            data_lancamento: dados.data_lancamento,
+            condicao: dados.condicao,
+            destaque: dados.destaque
+        }
     } catch (error) {
         console.error("Erro ao editar o produto:", error)
         alert("Erro ao editar o produto")

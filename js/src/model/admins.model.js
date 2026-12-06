@@ -53,7 +53,12 @@ const excluir = async (id) => {
 const editar = async (dados, id) => {
     try {
         const [resultado] = await con.query("UPDATE admins SET ? WHERE id = ?", [dados, id])
-        return resultado
+        
+        return {
+            id: id,
+            nome: dados.nome,
+            email: dados.email
+        }
     } catch (error) {
         console.error("Erro ao editar o administrador:", error)
         alert("Erro ao editar o administrador")

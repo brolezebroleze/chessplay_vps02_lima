@@ -1,5 +1,5 @@
 {
-  "name": "Atividade Avaliativa de LIMA",
+  "name": "chessplay",
   "version": "1.0.0",
   "description": "Web site criado como projeto com pretenção de nota para LIMA no SENAI em 2026 2º Semestre",
   "main": "server.js",

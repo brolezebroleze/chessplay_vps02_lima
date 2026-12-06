@@ -1,15 +1,16 @@
 const con = require("../config/db")
 
-const adicionar = async ({ nome, email, senha }) => {
+const adicionar = async ({ nome, email, senha, cep }) => {
     try {
     const [resultado] = await con.query(
-        "INSERT INTO usuario VALUES (DEFAULT, ?, ?, ?)",
-        [nome, email, senha]
+        "INSERT INTO usuario VALUES (DEFAULT, ?, ?, ?, ?)",
+        [nome, email, senha, cep]
     )
     return {
         id: resultado.insertId,
         nome: nome,
-        email: email
+        email: email,
+        cep: cep
     }
 } catch (error) {
     console.error("Erro ao adicionar usuário:", error)
@@ -19,7 +20,7 @@ const adicionar = async ({ nome, email, senha }) => {
 
 const listar = async () => {
     try {
-    const [resultado] = await con.query("SELECT id, nome, email FROM usuario")
+    const [resultado] = await con.query("SELECT id, nome, email, cep FROM usuario")
 
     return resultado
     } catch (error) {
@@ -55,9 +56,14 @@ const excluir = async (id) => {
 
 const editar = async (dados, id) => {
     try {
-        const [resultado] = await con.query("UPDATE usuario SET ? WHERE id = ?", [dados, id])
+        const [resultado] = await con.query("UPDATE usuario SET nome = ?, email = ?, cep = ?, senha = ? WHERE id = ?", [dados.nome, dados.email, dados.cep, dados.senha, id])
         
-        return resultado
+        return {
+            id: id,
+            nome: dados.nome,
+            email: dados.email,
+            cep: dados.cep
+        }
     } catch (error) {
         console.error("Erro ao editar as informações do usuário:", error)
         alert("Erro ao editar as informações do usuário")

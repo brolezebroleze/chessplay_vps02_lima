@@ -46,8 +46,7 @@ const editar = async (req, res) => {
         const resposta = await usuariomodel.editar(req.body, req.params.id)
         res.status(200).json(resposta).end()
     } catch (error) {
-        console.error("Erro ao editar as informações do usuário:", error)
-        res.status(405).json({ error: "Erro ao editar as informações do usuário, verifique se o ID está correto, se as informações são válidas ou se o usuário realmente existe" }).end()
+        res.status(400).json({ error: "Erro ao editar usuário, verifique se o ID está correto, se as informações são válidas ou se ele realmente existe" }).end()
     }
 }
 
