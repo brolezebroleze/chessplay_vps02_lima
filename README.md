@@ -37,8 +37,8 @@ npm install express cors mysql2 dotenv
 cd backend
 npm run dev
 ```
-- Copiar e colar o Banco de Dados em um programa capaz de lê-lo, como o "*PHPMyAdmin*" e ativar o XAMPP
-- Instale o Insomnia e simule o programa nele "Você deve configura-lo de acordo com sua 'porta' de acesso e nome dos CRUDS
+- Copiar e colar o Banco de Dados em um programa capaz de lê-lo, como o "*[PHPMyAdmin](https://www.phpmyadmin.net/)*" e ativar o [XAMPP](https://www.apachefriends.org/pt_br/index.html)
+- Instale o [Insomnia](https://insomnia.rest/download) e simule o programa nele "Você deve configura-lo de acordo com sua 'porta' de acesso e nome dos CRUDS
 - Lembre-se de definir o "dev" nas configurações "sripts" no "pakage-json"
 
 OBS.: Caso queira atualizar alguma informação o código ou alterar algo, você deve, após salvar as alterações com "ctrl" + "S", reiniciar o programa do terminal apertando "ctrl" + "c", digitar "S" e digitar "npm run dev" novamente. Para encerrar o terminal, digite "exit" e aperte em "enter".
