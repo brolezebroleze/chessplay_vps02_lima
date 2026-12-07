@@ -1,48 +1,514 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ativos Gamers 😎🎮</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <header>
-        <h1>Ativos Gamers 😎🎮</h1>
-        <p>Os melhores jogos e acessórios para Jogos!</p>
-    </header>
-    <main class = "container">
-        <div class = "titulo-secao">
-            <div>
-                <h2>Nosso Catalogo</h2>
-                <p>Conheça os produtos disponíveis</p>
-            </div>
-            <button id  = "btnCadastrar" type = "button">+ Cadastrar Produto</button>
-        </div>
-        <section id = "listarProdutos" class = "listar-produtos">
-            <p id = "mensagemVazia">Nenhum Produto Cadastrado</p>
-        </section>
-    </main>
-    <dialog id = "modalCadastro">
-        <h2>Novo Produto</h2>
-        <form id = "formDisco">
-            <label for = "nome">Nome do Produto</label>
-            <input type = "text" id = "nome" required>
-            <label for = "descricao">Fornecedor</label>
-            <input type = "text" id = "descricao" required>
-            <label for = "categoria">Descrição</label>
-            <input type = "text" id = "categoria" required>
-            <label for = "imagem">URL da Imagem</label>
-            <input type = "url" id = "imagem" placeholder="https://site.com/imagem.jpg" required>
-            <label for = "preco">Preço (R$)</label>
-            <input type = "number" id = "preco" min = "0.01" step = "0.01" required>
-            <div class = "acoes">
-                <button type = "button" id = "btnCancelar" class = "cancelar">Cancelar</button>
-                <button type = "submit">Salvar Produto</button>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chessplay — Tabuleiros, Exércitos e Relógios de Xadrez</title>
+    <meta
+      name="description"
+      content="Loja especializada em tabuleiros, exércitos de peças e relógios de xadrez. De enxadristas para enxadristas."
+    />
+    <meta property="og:title" content="Chessplay — Tabuleiros, Exércitos e Relógios de Xadrez" />
+    <meta
+      property="og:description"
+      content="Loja especializada em tabuleiros, exércitos de peças e relógios de xadrez. De enxadristas para enxadristas."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="pagina">
+      <header class="cabecalho">
+        <div class="container">
+          <div class="barra-topo">
+            <a href="#topo" class="marca">
+              <img
+                src="/assets/aistudio/image_41354102.png"
+                alt="Logotipo Chessplay"
+                class="marca-logo"
+              />
+              <div class="marca-texto">
+                <span class="marca-titulo">CHESSPLAY</span>
+                <span class="marca-subtitulo">De Enxadristas para Enxadristas</span>
+              </div>
+            </a>
 
+            <div class="busca-area" id="buscaContainer">
+              <div class="busca-campo">
+                <svg class="icone-busca" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input
+                  id="campoBusca"
+                  type="text"
+                  role="searchbox"
+                  placeholder="Buscar tabuleiros, peças ou relógios"
+                  aria-label="Buscar produtos"
+                />
+                <button
+                  id="btnLimparBusca"
+                  type="button"
+                  class="btn-limpar-busca"
+                  aria-label="Limpar busca"
+                  hidden
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div
+                id="buscaDropdown"
+                class="busca-dropdown"
+                role="listbox"
+                aria-label="Sugestões de produtos"
+                hidden
+              >
+                <div class="busca-dropdown-topo">
+                  <span id="buscaResumo">Sugestões do catálogo</span>
+                  <span id="buscaContagem" class="mono tabular">0</span>
+                </div>
+                <div id="buscaLista" class="busca-lista"></div>
+              </div>
             </div>
+
+            <div class="acoes-topo">
+              <div id="areaConta" class="area-conta"></div>
+
+              <button
+                id="btnAbrirCarrinho"
+                type="button"
+                class="btn-carrinho"
+                aria-label="Abrir carrinho"
+                aria-expanded="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m15 11-1 9"></path>
+                  <path d="m19 11-4-7"></path>
+                  <path d="M2 11h20"></path>
+                  <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path>
+                  <path d="M4.5 15.5h15"></path>
+                  <path d="m5 11 4-7"></path>
+                  <path d="m9 11 1 9"></path>
+                </svg>
+                <span id="contadorCarrinho" class="mono tabular">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="conteudo-principal">
+        <section id="topo" class="hero">
+          <div class="container hero-grade">
+            <div class="hero-texto">
+              <h1 class="hero-titulo">
+                <span>Escolha</span>
+                <span>seu</span>
+                <span class="destaque-italico">próximo</span>
+                <span>jogo</span>
+              </h1>
+
+              <p class="hero-descricao">
+                Curadoria de tabuleiros, exércitos de peças e relógios pensada para partidas de estudo, torneio ou coleção.
+              </p>
+
+              <div class="hero-acoes">
+                <button id="btnExplorar" type="button" class="btn-primario-claro">
+                  <span>Explorar coleção</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m7 7 10 10"></path>
+                    <path d="M17 7v10H7"></path>
+                  </svg>
+                </button>
+                <button id="btnVerTabuleiros" type="button" class="btn-secundario-escuro">
+                  Ver tabuleiros
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-ilustracao">
+              <img
+                src="/assets/aistudio/image_ae0ea0bd.png"
+                alt="Ilustração de tabuleiro ornamentado e peças de xadrez"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section id="catalogo" class="catalogo">
+          <div class="container">
+            <div class="catalogo-painel">
+              <div class="catalogo-barra">
+                <div
+                  id="abasCategoria"
+                  class="abas-categoria"
+                  role="tablist"
+                  aria-label="Categorias de produtos"
+                >
+                  <button type="button" role="tab" class="aba ativa" data-categoria="Tabuleiro" aria-selected="true">
+                    <span class="aba-nome">Tabuleiros</span>
+                    <span class="aba-contagem mono tabular" data-contagem="Tabuleiro">0</span>
+                  </button>
+                  <button type="button" role="tab" class="aba" data-categoria="Exército" aria-selected="false">
+                    <span class="aba-nome">Exércitos</span>
+                    <span class="aba-contagem mono tabular" data-contagem="Exército">0</span>
+                  </button>
+                  <button type="button" role="tab" class="aba" data-categoria="Relógio" aria-selected="false">
+                    <span class="aba-nome">Relógios</span>
+                    <span class="aba-contagem mono tabular" data-contagem="Relógio">0</span>
+                  </button>
+                </div>
+
+                <div id="statusAdmin" class="status-admin"></div>
+              </div>
+
+              <div id="gradeProdutos" class="grade-produtos"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="rodape">
+        <div class="container">
+          <div class="rodape-linha">
+            <p>Chessplay · De enxadristas para enxadristas</p>
+            <p>Tabuleiros, exércitos e relógios</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div
+      id="modalCarrinho"
+      class="modal-overlay modal-carrinho-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tituloCarrinho"
+      hidden
+    >
+      <div class="container carrinho-envelope">
+        <div class="painel-modal carrinho-painel">
+          <button
+            id="btnAbaFecharCarrinho"
+            type="button"
+            class="carrinho-aba-topo"
+            aria-label="Fechar carrinho"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 11-1 9"></path>
+              <path d="m19 11-4-7"></path>
+              <path d="M2 11h20"></path>
+              <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"></path>
+              <path d="M4.5 15.5h15"></path>
+              <path d="m5 11 4-7"></path>
+              <path d="m9 11 1 9"></path>
+            </svg>
+          </button>
+
+          <div class="modal-cabecalho">
+            <div class="titulo-com-contagem">
+              <h2 id="tituloCarrinho" class="modal-titulo-grande">Carrinho</h2>
+              <span id="carrinhoQtdItens" class="mono tabular texto-suave">0 itens</span>
+            </div>
+            <button
+              id="btnFecharCarrinho"
+              type="button"
+              class="btn-fechar"
+              aria-label="Fechar carrinho"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div id="conteudoCarrinho"></div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="modalAuth"
+      class="modal-overlay modal-centro"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tituloAuth"
+      hidden
+    >
+      <div class="painel-modal auth-painel">
+        <div class="modal-cabecalho-simples">
+          <div>
+            <h2 id="tituloAuth" class="modal-titulo-grande">Log-in</h2>
+            <p id="subtituloAuth" class="modal-subtitulo">Já tem uma conta?</p>
+          </div>
+          <button
+            id="btnFecharAuth"
+            type="button"
+            class="btn-fechar"
+            aria-label="Fechar janela"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <form id="formLogin" class="formulario-modal" hidden>
+          <div class="seletor-perfil">
+            <button id="btnPerfilCliente" type="button" class="perfil-btn ativo">
+              Cliente
+            </button>
+            <button id="btnPerfilAdmin" type="button" class="perfil-btn">
+              Administrador
+            </button>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="loginEmail">E-mail</label>
+            <input id="loginEmail" type="email" required placeholder="nome@email.com" />
+          </div>
+
+          <div class="campo-grupo">
+            <label for="loginSenha">Senha</label>
+            <input id="loginSenha" type="password" required placeholder="Sua senha" />
+          </div>
+
+          <p id="erroLogin" class="mensagem-erro" hidden></p>
+
+          <button id="btnSubmitLogin" type="submit" class="btn-primario-escuro">
+            Log-in
+          </button>
+
+          <div class="auth-rodape">
+            <button id="btnContaTeste" type="button" class="link-teste">
+              Usar conta de teste (Cliente)
+            </button>
+            <button id="btnIrCadastro" type="button" class="link-alternar">
+              Criar conta
+            </button>
+          </div>
         </form>
-    </dialog>
-    <script src = "script.js"></script>
-</body>
+
+        <form id="formCadastro" class="formulario-modal" hidden>
+          <div class="campo-grupo">
+            <label for="cadNome">Nome completo</label>
+            <input id="cadNome" type="text" required maxlength="100" placeholder="Seu nome" />
+          </div>
+
+          <div class="campo-grupo">
+            <label for="cadEmail">E-mail</label>
+            <input id="cadEmail" type="email" required maxlength="100" placeholder="nome@email.com" />
+          </div>
+
+          <div class="linha-dupla">
+            <div class="campo-grupo">
+              <label for="cadSenha">Senha</label>
+              <input id="cadSenha" type="password" required maxlength="100" placeholder="Crie uma senha" />
+            </div>
+
+            <div class="campo-grupo">
+              <label for="cadCep">CEP</label>
+              <input id="cadCep" type="text" required maxlength="9" class="mono tabular" placeholder="00000-000" />
+            </div>
+          </div>
+
+          <p id="erroCadastro" class="mensagem-erro" hidden></p>
+
+          <button id="btnSubmitCadastro" type="submit" class="btn-primario-escuro">
+            Sign-In
+          </button>
+
+          <div class="auth-rodape-direita">
+            <button id="btnIrLogin" type="button" class="link-alternar">
+              Já tenho conta · Fazer Log-in
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="modalProduto"
+      class="modal-overlay modal-centro"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tituloFormProduto"
+      hidden
+    >
+      <div class="painel-modal produto-form-painel">
+        <div class="modal-cabecalho">
+          <div>
+            <h2 id="tituloFormProduto" class="modal-titulo-medio">Adicionar produto</h2>
+            <p class="modal-subtitulo">Cadastro vinculado ao catálogo do Chessplay</p>
+          </div>
+          <button
+            id="btnFecharFormProduto"
+            type="button"
+            class="btn-fechar"
+            aria-label="Fechar janela"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <form id="formProduto" class="formulario-modal">
+          <div class="linha-dupla">
+            <div class="campo-grupo">
+              <label for="prodCategoria">Categoria</label>
+              <select id="prodCategoria">
+                <option value="Tabuleiro">Tabuleiro</option>
+                <option value="Exército">Exército</option>
+                <option value="Relógio">Relógio</option>
+              </select>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="prodPreco">Preço (R$)</label>
+              <input
+                id="prodPreco"
+                type="number"
+                step="0.01"
+                min="0.01"
+                required
+                class="mono tabular"
+                placeholder="149.90"
+              />
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="prodNome">Nome do produto</label>
+            <input
+              id="prodNome"
+              type="text"
+              required
+              maxlength="100"
+              placeholder="Ex: Tabuleiro de Nogueira Clássico"
+            />
+          </div>
+
+          <div class="linha-tripla">
+            <div class="campo-grupo col-marca">
+              <label for="prodMarca">Marca</label>
+              <input
+                id="prodMarca"
+                type="text"
+                required
+                maxlength="100"
+                placeholder="ChessPapoGeeks"
+              />
+            </div>
+
+            <div class="campo-grupo col-estoque">
+              <label for="prodQuantidade">Estoque</label>
+              <input
+                id="prodQuantidade"
+                type="number"
+                min="0"
+                required
+                value="1"
+                class="mono tabular"
+              />
+            </div>
+
+            <div class="campo-grupo col-condicao">
+              <label for="prodCondicao">Condição</label>
+              <select id="prodCondicao">
+                <option value="novo">Novo</option>
+                <option value="usado">Usado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="prodImgUrl">URL da imagem do produto</label>
+            <input
+              id="prodImgUrl"
+              type="text"
+              class="mono"
+              placeholder="https://example.com/produto.jpg"
+            />
+          </div>
+
+          <div class="campo-grupo">
+            <label for="prodDescricao">Descrição</label>
+            <textarea
+              id="prodDescricao"
+              rows="3"
+              required
+              placeholder="Descreva materiais, dimensões e uso recomendado..."
+            ></textarea>
+          </div>
+
+          <div class="linha-dupla linha-alinhada">
+            <div class="campo-grupo">
+              <label for="prodDataLancamento">Data de lançamento</label>
+              <input id="prodDataLancamento" type="date" class="mono" />
+            </div>
+
+            <label class="checkbox-destaque">
+              <input id="prodDestaque" type="checkbox" />
+              <span>Marcar como destaque</span>
+            </label>
+          </div>
+
+          <p id="erroFormProduto" class="mensagem-erro" hidden></p>
+
+          <div class="acoes-form-produto">
+            <button id="btnCancelarFormProduto" type="button" class="btn-texto-cancelar">
+              Cancelar
+            </button>
+            <button id="btnSalvarProduto" type="submit" class="btn-primario-escuro-pill">
+              Adicionar produto
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="modalDetalhe"
+      class="modal-overlay modal-centro"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detalheTitulo"
+      hidden
+    >
+      <div class="painel-modal detalhe-painel">
+        <div class="detalhe-topo">
+          <button
+            id="btnFecharDetalhe"
+            type="button"
+            class="btn-fechar"
+            aria-label="Fechar detalhes"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div id="detalheConteudo" class="detalhe-grade"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/script.js"></script>
+  </body>
 </html>
