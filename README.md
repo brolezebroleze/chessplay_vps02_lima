@@ -3,15 +3,14 @@
     <img src="logosite.png" alt="Logo" width="290">
   
 # 
+[Aula de Referencia](https://github.com/wellifabio/senai2026/tree/main/ds/turmas/1DES_B/2%C2%BA%20Semestre/02-lima/aula08) </br>
+Website destinado a venda de produtos relacionados a Xadrez, como exércitos(peças), tabuleiros e relógios para cronometro utilizando as ferramentas pré-estudadas no SENAI, como resulução da avaliação final do segundo semestre de 2026 
 
-Website destinado a venda de produtos relacionados a Xadrez, como exércitos(peças), tabuleiros e relógios para cronometro utilizando as ferramentas pré-estudadas no SENAI, como resulução da avaliação final do segundo semestre de 2026 <br>
-[Aula de Referencia](https://github.com/wellifabio/senai2026/tree/main/ds/turmas/1DES_B/2%C2%BA%20Semestre/02-lima/aula08)
+#
 
-Desenvolvido por: <br>
-[Vitor Parisato](https://github.com/virimvitimgit) e [Pietro Broleze](https://github.com/brolezebroleze)
 
 </div>
-
+ 
 ## Tecnologias Utilizadas
 
 ![NodeJS](https://img.shields.io/badge/node.js-%236DA55F.svg?style=for-the-badge&logo=node.js&logoColor=white)
@@ -40,5 +39,10 @@ npm run dev
 - Copiar e colar o Banco de Dados em um programa capaz de lê-lo, como o "*[PHPMyAdmin](https://www.phpmyadmin.net/)*" e ativar o [XAMPP](https://www.apachefriends.org/pt_br/index.html)
 - Instale o [Insomnia](https://insomnia.rest/download) e simule o programa nele "Você deve configura-lo de acordo com sua 'porta' de acesso e nome dos CRUDS
 - Lembre-se de definir o "dev" nas configurações "sripts" no "pakage-json"
+### Desenvolvido por:
+
+<a href="https://github.com/brolezebroleze/chessplay_vps02_lima/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=brolezebroleze/chessplay_vps02_lima" />
+</a>
 
 OBS.: Caso queira atualizar alguma informação o código ou alterar algo, você deve, após salvar as alterações com "ctrl" + "S", reiniciar o programa do terminal apertando "ctrl" + "c", digitar "S" e digitar "npm run dev" novamente. Para encerrar o terminal, digite "exit" e aperte em "enter".
