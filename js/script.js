@@ -1412,7 +1412,7 @@ function fecharModalAuth() {
 }
 
 function abrirModalProduto(produto) {
-  estado.erroFormProduto.hidden = true;
+  el.erroFormProduto.hidden = true;
   el.formProduto.reset();
 
   if (produto) {
