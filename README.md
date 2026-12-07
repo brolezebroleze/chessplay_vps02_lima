@@ -1,24 +1,35 @@
-# ChessApp
 
-## Descrição
+<div align="center">
+    <img src="logo.png" alt="Logo" width="290">
+  
+# 
 
-Website destinado a venda de produtos relacionados a Xadrez, como exércitos(peças), tabuleiros e relógios para cronometro utilizando as ferramentas pré-estudadas no SENAI, como resulução da avaliação final do segundo semestre de 2026.
+Website destinado a venda de produtos relacionados a Xadrez, como exércitos(peças), tabuleiros e relógios para cronometro utilizando as ferramentas pré-estudadas no SENAI, como resulução da avaliação final do segundo semestre de 2026 <br>
+[Aula de Referencia](https://github.com/wellifabio/senai2026/tree/main/ds/turmas/1DES_B/2%C2%BA%20Semestre/02-lima/aula08)
 
-Desenvolvido por Vitor (virimvitimgit) e Pietro (brolezebroleze)
+Desenvolvido por: <br>
+[Vitor Parisato](https://github.com/virimvitimgit) e [Pietro Broleze](https://github.com/brolezebroleze)
+
+</div>
 
 ## Tecnologias Utilizadas
 
-- node.js
-- VsCode
-- JavaScript
-- MVC
-- MySQL2
-- Dotenv
-- Insomnia
+![NodeJS](https://img.shields.io/badge/node.js-%236DA55F.svg?style=for-the-badge&logo=node.js&logoColor=white)
+![CSS](https://img.shields.io/badge/css-%23663399.svg?style=for-the-badge&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
+![MySQL](https://img.shields.io/badge/mysql-%234479A1.svg?style=for-the-badge&logo=mysql&logoColor=white)
+<br>
+![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
+![Insomnia](https://img.shields.io/badge/Insomnia-%23000.svg?style=for-the-badge&logo=insomnia&logoColor=5849BE)
+![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white)
+![Visual Studio Code](https://img.shields.io/badge/Visual%20Studio%20Code-0078d7.svg?style=for-the-badge&logo=visual-studio-code&logoColor=white)
 
 ## Passo a Passo
 
-- Clonar este repositório
+- Clone este repositório
+```
+git clone https://github.com/brolezebroleze/chessplay_vps02_lima.git
+```
 - Abrir com o VsCode e em um terminal digitar os seguintes comandos
 ```
 npm init
