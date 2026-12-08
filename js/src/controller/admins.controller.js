@@ -5,7 +5,7 @@ const adicionar = async (req, res) => {
         const resposta = await adminsmodel.adicionar(req.body)
         res.status(201).json(resposta).end()
     } catch (error) {
-        res.status(400).json({ error: "Confira se nenhuma informação está duplicada, incorreta, inválida ou a sintese errada" }).end()
+        res.status(400).json({ error: "Confira se nenhuma informação está duplicada, incorreta e/ou inválida" }).end()
     }
 }
 
